@@ -9,7 +9,6 @@ export const load: LayoutServerLoad = async (event) => {
     return requireOrganization(event)
         .then((data) => {
             if (!data || !data.organization) {
-                console.log("erro ran")
                 throw new Error('No organization found.');
             };
 

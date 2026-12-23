@@ -5,13 +5,13 @@
 	import * as Sidebar from "#lib/components/ui/sidebar/index.js";
 	import * as Avatar from '#lib/components/ui/avatar/index.js';
 
-	import NavDocuments from "../../nav-documents.svelte";
-	import NavMain from "../../nav-main.svelte";
-	import NavSecondary from "../../nav-secondary.svelte";
-	import NavUser from "../../nav-user.svelte";
+	import NavOrganization from "./nav/nav-organization.svelte";
+	import NavMain from "./nav/nav-main.svelte";
+	import NavSecondary from "./nav/nav-secondary.svelte";
+	import NavUser from "./nav/nav-user.svelte";
 
     import { asset } from "$app/paths";
-	import {data} from '../../data.ts';
+	import {data} from './nav/data.ts';
 	
 	let { internalSidebarNavSnippet, headerLogoHref, ...restProps }: ComponentProps<typeof Sidebar.Root> & {internalSidebarNavSnippet?: Snippet, headerLogoHref?: RouteId} = $props();
 
@@ -31,11 +31,11 @@
 	</Sidebar.Header>
 	<Sidebar.Content>
 		<NavMain items={data.navMain} />
-		<NavDocuments items={data.documents} />
+		<NavOrganization />
 		{@render internalSidebarNavSnippet?.()}
 	</Sidebar.Content>
 	<Sidebar.Footer>
-		<NavSecondary items={data.navSecondary} />
+		<NavSecondary />
 		<NavUser />
 	</Sidebar.Footer>
 </Sidebar.Root>

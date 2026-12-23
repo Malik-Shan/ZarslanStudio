@@ -8,7 +8,6 @@
    const orgManager = getOrganizationManager();
    $effect(() => {
       orgManager.setActiveOrganization(data.organization);
-      console.log("data org changed so i ran")
    })
 </script>
 

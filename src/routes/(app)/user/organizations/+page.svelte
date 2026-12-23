@@ -3,7 +3,7 @@
 	import type { MemberSelect, OrganizationSelect } from '#lib/server/db/types.ts';
 
 	type UserOrganization = MemberSelect & {
-		organization: OrganizationSelect 
+		organization: OrganizationSelect | null
 	};
 
 	import * as Card from '#lib/components/ui/card/index.js';
@@ -72,10 +72,10 @@
 			<div out:fade={{duration: 350}} class='flex w-full justify-between items-center hover:bg-muted/50 px-1.5 py-1 rounded-md'>
 				<div class='flex w-0 flex-1 flex-nowrap items-center gap-2'>
 					<Avatar.Root size='sm' >
-						<Avatar.Image src={userOrg.organization.logo}/>
+						<Avatar.Image src={userOrg.organization?.logo}/>
 						<Avatar.Fallback>ZS</Avatar.Fallback>
 					</Avatar.Root>
-					<h4 class='text-sm truncate'>{userOrg.organization.name}</h4>
+					<h4 class='text-sm truncate'>{userOrg.organization?.name}</h4>
 				</div>
 				<Button variant='outline' size='sm' class='mr-2 cursor-pointer'>Manage</Button>
 					{const canDelete = checkOrgPermissions({role: userOrg.role, permissions: {organization: ['delete']}})}
@@ -85,7 +85,7 @@
 							spinnerState.organizationId = userOrg.organizationId;
 							spinnerState.state = true;
 
-							await authClient.organization.delete({organizationId: userOrg.organization.id})
+							await authClient.organization.delete({organizationId: userOrg.organization!.id})
 							.then((res) => {
 								if(res.error) throw new Error(res.error?.message || "Something went wrong while deleting the orgazniation.")
 								removeOrg(userOrg.organizationId)
@@ -109,7 +109,7 @@
 							spinnerState.organizationId = userOrg.organizationId;
 							spinnerState.state = true;
 
-							await authClient.organization.leave({organizationId: userOrg.organization.id})
+							await authClient.organization.leave({organizationId: userOrg.organization!.id})
 							.then((res) => {
 								if(res.error) throw new Error(res.error?.message || "Something went wrong while leaving the orgazniation.")
 								removeOrg(userOrg.organizationId);

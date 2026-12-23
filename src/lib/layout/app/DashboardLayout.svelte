@@ -86,10 +86,10 @@
 			</Breadcrumb.Root>
 		</SiteHeader>
 		<div class="flex flex-1 flex-col">
-			<div class="flex flex-col flex-1 gap-4 py-4 md:gap-6 md:py-8 lg:px-6 px-4">
-				<!-- <SectionCards /> -->
-				<!-- <DataTable {data} /> -->
-				{@render children?.()}
+			<div class="flex flex-col flex-1 gap-4 py-4 md:gap-6 md:py-12 lg:px-10 px-8 max-w-300 w-full mx-auto">
+					<!-- <SectionCards /> -->
+					<!-- <DataTable {data} /> -->
+					{@render children?.()}
 			</div>
 		</div>
 	</Sidebar.Inset>

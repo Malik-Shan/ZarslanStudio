@@ -23,7 +23,7 @@
 	<DropdownMenu.Trigger>
 		{#snippet child({ props })}
 			{#if org.activeOrganization}
-				{@const organization = org.activeOrganization}
+				{let organization = $derived(org.activeOrganization)}
 				<Button
 					{...props}
 					size="lg"

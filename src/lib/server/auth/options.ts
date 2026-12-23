@@ -13,23 +13,31 @@ import { getRequestEvent } from '$app/server';
 import { roles, ac } from '#lib/auth/permissions.ts';
 
 export const betterAuthOptions = {
-      baseURL: BETTER_AUTH_URL,
-      secret: BETTER_AUTH_SECRET,
-      socialProviders: {
-         google: {
-            clientId: GOOGLE_CLIENT_ID,
-            clientSecret: GOOGLE_CLIENT_SECRET
+   baseURL: BETTER_AUTH_URL,
+   secret: BETTER_AUTH_SECRET,
+   socialProviders: {
+      google: {
+         clientId: GOOGLE_CLIENT_ID,
+         clientSecret: GOOGLE_CLIENT_SECRET
+      }
+   },
+   session: {
+      freshAge: 0
+   },
+   plugins: [
+      admin(),
+      organization({
+         async sendInvitationEmail() {},
+         allowUserToCreateOrganization:true,
+         cancelPendingInvitationsOnReInvite: true,
+         ac,
+         roles,
+         teams:{
+            enabled: true
          }
       },
-      plugins: [
-         admin(),
-         organization({
-            allowUserToCreateOrganization:true,
-            ac,
-            roles
-         },
-         ),
-         lastLoginMethod(),
-         sveltekitCookies(getRequestEvent)
-      ]
+      ),
+      lastLoginMethod(),
+      sveltekitCookies(getRequestEvent)
+   ]
 } satisfies BetterAuthOptions;

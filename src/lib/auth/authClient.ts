@@ -18,7 +18,8 @@ const authClient = createAuthClient({
         adminClient(),
         organizationClient({
 			ac,
-			roles
+			roles,
+            teams:{enabled:true},
         }),
         lastLoginMethodClient()
     ]

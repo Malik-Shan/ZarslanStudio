@@ -5,6 +5,7 @@
 		"types": [
 			"$app/types",
 			"node",
+			"dom-speech-recognition",
 			"./worker-configuration.d.ts"
 		],
 		"moduleResolution":"bundler"

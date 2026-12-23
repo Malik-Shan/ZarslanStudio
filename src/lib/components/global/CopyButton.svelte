@@ -1,36 +1,72 @@
-<script lang='ts'>
-    import { toast } from "svelte-sonner";
-    import Button from "../ui/button/button.svelte";
-    import Copy from "@lucide/svelte/icons/copy";
-    import Check from "@lucide/svelte/icons/check";
-    import type { Snippet } from "svelte";
-    import type { ButtonProps } from "../ui/button/button.svelte";
+<script lang="ts">
+   import type { Snippet } from "svelte";
+   import {
+      type ButtonSize, type ButtonVariant 
+   } from "../ui/button/button.svelte";
 
-    let copied = $state<boolean>(false);
+   import { fade, slide } from "svelte/transition";
 
-    let {value = $bindable(), children,class: className,variant = 'ghost',...restProps} : {value: string, children?: Snippet} & ButtonProps = $props();
+   import DropdownMenuItem from "../ui/dropdown-menu/dropdown-menu-item.svelte";
+   import {Button} from "../ui/button/index.js";
+   import { toast } from "svelte-sonner";
 
-    async function copyText() {
-       try{
-          copied = true;
-          await navigator.clipboard.writeText(value)
-          setTimeout(() => (copied = false), 2000)
-       } catch(err) {
-          toast.error('Failed to copy to the clipboard.')
-          console.error("Failed to copy: ", err);
-       }
-    }
+   let {value = $bindable(),
+      onSuccess,
+      success,
+      onError,
+      size,
+      type,
+      variant,
+      disabled = false,
+      children,class: ClassName,
+      ...props}:
+   {
+      value: string,
+      onSuccess?: () => void, 
+      success?:Snippet,
+      onError?: () => void, 
+      size?:ButtonSize,
+      variant?:ButtonVariant,
+      disabled?: boolean,
+      class?:string,
+      type?:'button' | 'dropdown',
+      children?: Snippet} = $props();
+
+   let copied = $state<boolean>(false);
+
+   async function onclick() {
+      copied = true;
+      await navigator.clipboard.writeText(value)
+      .then(() => {
+         setTimeout(() => (copied = false), 3000)
+         if(onSuccess) onSuccess();
+      })
+      .catch((err) => {
+         toast.error('Failed to copy to the clipboard.')
+         console.error("Failed to copy: ", err);
+         if(onError) onError()
+      })
+   }
 </script>
 
-<Button {variant} 
-   {...restProps} 
-   class='w-max cursor-pointer {className}' 
-   onclick={copyText}>
-   {#if copied}
-      Copied
-      <Check class='text-green-500' />
-   {:else}
-      {@render children?.()}
-      <Copy />
-   {/if}
-</Button>
+{#if type === 'dropdown'}
+   <DropdownMenuItem class={ClassName} {disabled} onSelect={(e) => {
+      e.preventDefault();
+      onclick();
+   }} {...props}>
+      {#if copied && success}
+         {@render success()}
+      {:else}
+         {@render children?.()}
+      {/if}
+   </DropdownMenuItem>
+{:else}   
+   <Button 
+      {variant} {size} {disabled} class={ClassName}  {onclick} {...props}>
+      {#if copied && success}
+         {@render success()}
+      {:else}
+         {@render children?.()}
+      {/if}
+   </Button>
+{/if}

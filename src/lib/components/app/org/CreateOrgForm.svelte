@@ -13,11 +13,11 @@
     import { goto } from "$app/navigation";
     import { resolve } from "$app/paths";
     import { getOrgCreationFormStatus } from "#lib/store/org-creation-form.svelte.ts";
-    import { getOrganizationManager } from "#lib/store/organization/manager.svelte.ts";
+    // import { getOrganizationManager } from "#lib/store/organization/manager.svelte.ts";
 
     type OrganizationData = Omit<Parameters<typeof authClient.organization.create>[0], "fetchOptions">
 
-    const orgManager = getOrganizationManager();
+    // const orgManager = getOrganizationManager();
     let formstatus = getOrgCreationFormStatus();
     let isLoading = $state<boolean>(false);
     let slugError = $state<string | undefined | null>(null);
@@ -90,7 +90,7 @@
 
 <Dialog.Root bind:open={formstatus.formOpen}>
     <Dialog.Content class="sm:max-w-sm">
-        <form onsubmit={handleSubmit}>
+        <form onsubmit={handleSubmit} autocomplete='on'>
             <Dialog.Header class='mb-2'>
                 <Dialog.Title>Create Organization</Dialog.Title>
                 <Dialog.Description class='mb-2'>

@@ -18,4 +18,4 @@ export class User {
 
 }
 
-export const [getUser, setUser, hasUser] = createContext<User>();
+export const [getUserContext, setUserContext, hasUserContext] = createContext<User>();

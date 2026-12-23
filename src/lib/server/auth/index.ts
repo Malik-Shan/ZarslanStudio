@@ -1,4 +1,4 @@
-import type { DrizzleClient } from '#lib/server/db/index.js';
+import type { DrizzleClient } from '#lib/server/db/types.js';
 
 import { betterAuth } from 'better-auth/minimal';
 import { drizzleAdapter } from '@better-auth/drizzle-adapter/relations-v2';
@@ -17,3 +17,5 @@ export const createAuth = (database: DrizzleClient) => {
 }
 
 export type Auth = ReturnType<typeof createAuth>;
+export type User = Auth['$Infer']['Session']['user'];
+export type Session = Auth['$Infer']['Session']['session'];

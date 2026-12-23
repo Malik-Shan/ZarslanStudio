@@ -58,5 +58,6 @@ export class OrganizationManager {
 
 export const [
   getOrganizationManager,
-  setOrganizationManager
+  setOrganizationManager,
+  hasOrganizationManager
 ] = createContext<OrganizationManager>();
